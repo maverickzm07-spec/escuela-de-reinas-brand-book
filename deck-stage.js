@@ -145,6 +145,12 @@
       .tapzones { display: none; }
     }
 
+    /* Hide thumbnail rail on narrow viewports (mobile / tablet portrait). */
+    @media (max-width: 900px) {
+      .rail { display: none !important; }
+      .rail-resize { display: none !important; }
+    }
+
     .overlay {
       position: fixed;
       left: 50%;
@@ -1149,6 +1155,7 @@
       // rail has had layout on some load paths, and a 0 there paints the
       // slide full-width for one frame before the post-slotchange _fit()
       // corrects it.
+      if (window.innerWidth <= 900) return 0; // rail hidden via CSS on mobile
       if (!this._railEnabled || !this._railVisible || this.hasAttribute('no-rail')
           || this.hasAttribute('noscale') || this._presenting) return 0;
       return this._railPx || 0;
