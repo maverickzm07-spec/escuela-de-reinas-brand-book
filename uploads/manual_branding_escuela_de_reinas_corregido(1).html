@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual de Marca | Escuela de Reinas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --black:#050505;
+      --white:#f8f7f4;
+      --gold:#b9934a;
+      --gold-light:#d6bd82;
+      --gray:#4a4a4a;
+      --soft:#ebe7df;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      background:#050505;
+      color:var(--white);
+      font-family:'Montserrat',sans-serif;
+      overflow-x:hidden;
+    }
+    .deck{
+      width:100%;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:1px;
+      background:#111;
+    }
+    section{
+      min-height:56.25vw;
+      padding:3vw;
+      position:relative;
+      overflow:hidden;
+      background:var(--white);
+      color:var(--black);
+    }
+    .dark{
+      background:radial-gradient(circle at center,#16120c 0%,#070707 52%,#000 100%);
+      color:var(--white);
+    }
+    .wide{grid-column:span 2}
+    .full{grid-column:span 4;min-height:56.25vw}
+    .num{
+      font-family:'Bodoni Moda',serif;
+      color:var(--gold);
+      font-size:2.2vw;
+      margin-bottom:1.1vw;
+    }
+    h1,h2,h3{
+      font-family:'Bodoni Moda',serif;
+      font-weight:500;
+      letter-spacing:-.03em;
+      line-height:.95;
+    }
+    h1{font-size:8vw}
+    h2{font-size:2.55vw;margin-bottom:1.2vw}
+    h3{font-size:1.55vw;margin-bottom:.7vw}
+    p,li{
+      font-size:.82vw;
+      line-height:1.8;
+      max-width:27vw;
+      color:inherit;
+    }
+    .gold{color:var(--gold)}
+    .muted{color:#918a80}
+
+    /* LOGOS: these use the exact uploaded logo images */
+    .logo-img{
+      display:block;
+      width:100%;
+      height:auto;
+      object-fit:contain;
+    }
+    .logo-frame{
+      background:#fff;
+      padding:2vw;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 30px 80px rgba(0,0,0,.10);
+    }
+    .hero-logo{
+      position:absolute;
+      left:50%;
+      top:48%;
+      transform:translate(-50%,-50%);
+      width:82%;
+      padding:2vw;
+      background:#fff;
+    }
+    .hero-logo.dark-version{
+      background:#050505;
+      filter:brightness(.98) contrast(1.05);
+    }
+    .hero-logo.dark-version .logo-img{
+      mix-blend-mode:screen;
+      filter:sepia(1) saturate(1.4) hue-rotate(358deg) brightness(1.12) contrast(1.05);
+    }
+    .hero-tag{
+      position:absolute;
+      bottom:4.3vw;
+      left:0;
+      right:0;
+      text-align:center;
+      letter-spacing:.38vw;
+      font-size:.8vw;
+      color:var(--gold-light);
+    }
+    .footer-small{
+      position:absolute;
+      bottom:1.2vw;
+      left:1.5vw;
+      font-size:.55vw;
+      color:var(--gold);
+      letter-spacing:.15vw;
+    }
+
+    .portrait{
+      position:absolute;
+      right:3vw;
+      bottom:0;
+      width:38%;
+      height:90%;
+      background:
+        linear-gradient(180deg,rgba(248,247,244,0) 0%,rgba(248,247,244,.92) 92%),
+        url('https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&w=900&q=80') center/cover;
+      filter:grayscale(1) contrast(1.15);
+      border-radius:50vw 50vw 0 0;
+      opacity:.85;
+    }
+    .split{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:3vw;
+      margin-top:3vw;
+    }
+    .star-shape{
+      width:8vw;
+      height:8vw;
+      background:radial-gradient(circle,#fff1c0 0%,var(--gold) 38%,#806027 100%);
+      clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);
+      filter:drop-shadow(0 0 25px rgba(185,147,74,.25));
+    }
+    .big-star{
+      width:16vw;
+      height:16vw;
+      margin:2vw auto;
+      background:radial-gradient(circle,#fff1c0 0%,var(--gold) 38%,#806027 100%);
+      clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);
+      filter:drop-shadow(0 0 25px rgba(185,147,74,.25));
+    }
+    .iso-wrap{
+      width:18vw;
+      height:18vw;
+      border:1px solid rgba(185,147,74,.28);
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin:2vw auto;
+      position:relative;
+    }
+    .iso-wrap:before,.iso-wrap:after{
+      content:"";
+      position:absolute;
+      background:rgba(185,147,74,.25);
+    }
+    .iso-wrap:before{width:1px;height:100%}
+    .iso-wrap:after{height:1px;width:100%}
+
+    .palette{display:grid;gap:.8vw;margin-top:2vw}
+    .swatch{
+      display:grid;
+      grid-template-columns:35% 65%;
+      height:4vw;
+      border:1px solid rgba(255,255,255,.1);
+      overflow:hidden;
+    }
+    .swatch div:last-child{
+      background:#fff;
+      color:#000;
+      padding:.8vw;
+      font-size:.55vw;
+      text-transform:uppercase;
+      letter-spacing:.12vw;
+    }
+    .mockups{
+      display:grid;
+      grid-template-columns:1.2fr 1fr;
+      gap:1vw;
+      margin-top:1.5vw;
+    }
+    .mock-card{
+      min-height:10vw;
+      background:#111;
+      border:1px solid rgba(185,147,74,.18);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      box-shadow:0 20px 50px rgba(0,0,0,.25);
+      overflow:hidden;
+      padding:1vw;
+    }
+    .mock-card.light{background:#fff;color:#111}
+    .mock-card img{width:95%;height:auto;display:block}
+    .mock-card.dark-logo img{
+      mix-blend-mode:screen;
+      filter:sepia(1) saturate(1.4) hue-rotate(358deg) brightness(1.12) contrast(1.05);
+    }
+    .grid-mock{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:.8vw;
+    }
+    .grid-mock .mock-card{min-height:7vw}
+    .wrong-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:.7vw;
+      margin-top:1vw;
+    }
+    .wrong{
+      height:5vw;
+      background:#fff;
+      border:1px solid #ddd;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      padding:.5vw;
+    }
+    .wrong img{width:100%;height:auto}
+    .billboard{
+      height:18vw;
+      background:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80') center/cover;
+      filter:grayscale(1);
+      position:relative;
+      margin-top:1vw;
+    }
+    .billboard .billboard-logo{
+      position:absolute;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-50%);
+      width:72%;
+      padding:1vw;
+      background:rgba(0,0,0,.86);
+      box-shadow:0 0 60px rgba(0,0,0,.7);
+    }
+    .billboard-logo img{
+      width:100%;
+      mix-blend-mode:screen;
+      filter:sepia(1) saturate(1.4) hue-rotate(358deg) brightness(1.15) contrast(1.08);
+    }
+    .mini-title{
+      font-size:.65vw;
+      letter-spacing:.22vw;
+      color:var(--gold);
+      text-transform:uppercase;
+      margin-bottom:.8vw;
+    }
+    @media(max-width:900px){
+      .deck{grid-template-columns:1fr}
+      section,.wide,.full{grid-column:span 1;min-height:100vh;padding:9vw}
+      h1{font-size:18vw}
+      h2{font-size:10vw}
+      .num{font-size:8vw}
+      p,li{font-size:3.3vw;max-width:100%}
+      .split,.mockups{grid-template-columns:1fr}
+      .big-star,.iso-wrap{width:45vw;height:45vw}
+      .swatch{height:15vw}
+      .hero-logo{width:90%;padding:5vw}
+      .hero-tag{font-size:2.5vw;bottom:10vw}
+      .portrait{opacity:.28;width:80%;right:-10vw}
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <!-- 00 COVER: LOGO EXACTO EN NEGATIVO -->
+    <section class="dark wide">
+      <div class="hero-logo dark-version">
+        <img class="logo-img" src="logo_escuela_reinas_dorado.jpg" alt="Logo Escuela de Reinas dorado" />
+      </div>
+      <div class="hero-tag">LA ELEGANCIA SE ENTRENA.</div>
+      <div class="footer-small">MANUAL DE MARCA · ESCUELA DE REINAS</div>
+    </section>
+
+    <section class="wide">
+      <div class="num">01</div>
+      <h2>CONCEPTO<br>DE MARCA</h2>
+      <p>Escuela de Reinas es mucho más que una escuela. Es una marca de formación de presencia, elegancia, seguridad, disciplina e identidad.</p>
+      <br>
+      <p>No se presenta como un reinado tradicional. Se construye como una identidad editorial para una nueva generación de reinas.</p>
+      <div class="portrait"></div>
+    </section>
+
+    <section class="dark wide">
+      <div class="num">02</div>
+      <h2>SIGNIFICADO<br>DEL NOMBRE</h2>
+      <div class="split">
+        <div>
+          <h3>ESCUELA</h3>
+          <p>Representa formación, disciplina, guía y evolución. Es el proceso que transforma.</p>
+        </div>
+        <div>
+          <h3>REINAS</h3>
+          <p>Representa presencia, autoridad, elegancia, seguridad y poder femenino moderno.</p>
+        </div>
+      </div>
+      <div class="star-shape" style="position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);width:4vw;height:4vw"></div>
+    </section>
+
+    <section>
+      <div class="num">03</div>
+      <h2>CONSTRUCCIÓN<br>DEL LOGO</h2>
+      <p>El logo se mantiene exactamente como fue definido: tipografía editorial, “ESCUELA DE” con gran espaciado, “REINAS” como centro visual y líneas doradas como balance.</p>
+      <br>
+      <p><b>REINAS</b> es la palabra dominante porque representa la promesa emocional de la marca: presencia.</p>
+      <div class="logo-frame" style="margin-top:2vw">
+        <img class="logo-img" src="logo_escuela_reinas_negro_gris.jpg" alt="Logo Escuela de Reinas positivo" />
+      </div>
+    </section>
+
+    <section>
+      <div class="num">04</div>
+      <h2>SIGNIFICADO<br>DE LA ESTRELLA</h2>
+      <p>La estrella no funciona como un brillo decorativo cualquiera. Es un signo de luz, dirección, presencia y transformación.</p>
+      <br>
+      <p>Se usa de forma minimalista para mantener la marca elegante, editorial y memorable.</p>
+      <div class="big-star"></div>
+    </section>
+
+    <section class="dark">
+      <div class="num">05</div>
+      <h2>ISOTIPO</h2>
+      <p>La estrella puede vivir sola como isotipo. Sirve como marca de agua, favicon, sello, detalle en certificados, uniformes, posts y aplicaciones premium.</p>
+      <div class="iso-wrap">
+        <div class="star-shape"></div>
+      </div>
+    </section>
+
+    <section class="wide">
+      <div class="num">06</div>
+      <h2>VERSIONES<br>DEL LOGO</h2>
+      <p>El sistema usa dos versiones principales: positiva sobre blanco y negativa sobre negro.</p>
+      <div class="mockups">
+        <div>
+          <div class="mini-title">Versión positiva</div>
+          <div class="mock-card light">
+            <img src="logo_escuela_reinas_negro_gris.jpg" alt="Logo positivo Escuela de Reinas">
+          </div>
+        </div>
+        <div>
+          <div class="mini-title">Versión negativa</div>
+          <div class="mock-card dark-logo">
+            <img src="logo_escuela_reinas_dorado.jpg" alt="Logo negativo Escuela de Reinas">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark">
+      <div class="num">07</div>
+      <h2>PALETA<br>DE COLOR</h2>
+      <p>Los colores nacen directamente del logo: dorado editorial, blanco limpio, negro premium y gris degradado.</p>
+      <div class="palette">
+        <div class="swatch"><div style="background:#b9934a"></div><div>Dorado editorial<br>#B9934A</div></div>
+        <div class="swatch"><div style="background:#f8f7f4"></div><div>Blanco editorial<br>#F8F7F4</div></div>
+        <div class="swatch"><div style="background:#4a4a4a"></div><div>Gris degradado<br>#4A4A4A</div></div>
+        <div class="swatch"><div style="background:#050505"></div><div>Negro premium<br>#050505</div></div>
+      </div>
+    </section>
+
+    <section class="dark wide">
+      <div class="num">08</div>
+      <h2>TIPOGRAFÍA</h2>
+      <p>La tipografía del logo debe mantenerse como referencia principal: serif editorial, alto contraste y presencia visual.</p>
+      <div class="split" style="align-items:end">
+        <div><h1 class="gold">Aa</h1><p>TÍTULOS<br>ESTILO BODONI / DIDOT / CORMORANT</p></div>
+        <div><h1 style="font-family:Montserrat;font-weight:300">Aa</h1><p>TEXTOS<br>MONTSERRAT LIGHT</p></div>
+      </div>
+    </section>
+
+    <section class="wide">
+      <div class="num">09</div>
+      <h2>APLICACIONES<br>DE MARCA</h2>
+      <p>El logo se aplica sin redibujarlo ni alterar su proporción. La estética debe mantenerse editorial, limpia y premium.</p>
+      <div class="mockups">
+        <div class="mock-card dark-logo"><img src="logo_escuela_reinas_dorado.jpg" alt="Logo en mockup oscuro"></div>
+        <div class="grid-mock">
+          <div class="mock-card light"><img src="logo_escuela_reinas_negro_gris.jpg" alt="Logo en papelería"></div>
+          <div class="mock-card dark-logo"><img src="logo_escuela_reinas_dorado.jpg" alt="Logo en redes"></div>
+          <div class="mock-card light"><img src="logo_escuela_reinas_negro_gris.jpg" alt="Logo certificado"></div>
+          <div class="mock-card dark-logo"><img src="logo_escuela_reinas_dorado.jpg" alt="Logo uniforme"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="num">10</div>
+      <h2>USOS<br>INCORRECTOS</h2>
+      <p>Para proteger la identidad, no se debe crear un nuevo logo, cambiar la tipografía, alterar la estrella, cambiar colores ni deformar la composición.</p>
+      <div class="wrong-grid">
+        <div class="wrong" style="transform:scaleX(1.35)"><img src="logo_escuela_reinas_negro_gris.jpg" alt=""></div>
+        <div class="wrong" style="filter:hue-rotate(80deg)"><img src="logo_escuela_reinas_negro_gris.jpg" alt=""></div>
+        <div class="wrong" style="filter:blur(1.8px)"><img src="logo_escuela_reinas_negro_gris.jpg" alt=""></div>
+        <div class="wrong" style="background:#b35;color:#fff"><img src="logo_escuela_reinas_negro_gris.jpg" alt=""></div>
+      </div>
+    </section>
+
+    <section class="dark wide">
+      <div class="hero-logo dark-version" style="width:72%">
+        <img class="logo-img" src="logo_escuela_reinas_dorado.jpg" alt="Logo Escuela de Reinas negativo" />
+      </div>
+      <div class="hero-tag">PRESENCIA · DISCIPLINA · IDENTIDAD</div>
+    </section>
+
+    <section class="wide">
+      <div class="num">11</div>
+      <h2>LA MARCA<br>EN ACCIÓN</h2>
+      <p>Cada aplicación es una oportunidad para comunicar presencia. La marca debe verse limpia, fuerte, elegante y aspiracional.</p>
+      <div class="billboard">
+        <div class="billboard-logo">
+          <img src="logo_escuela_reinas_dorado.jpg" alt="Logo en escenario">
+        </div>
+      </div>
+    </section>
+
+    <section class="dark full">
+      <div class="hero-logo dark-version" style="width:62%;top:44%">
+        <img class="logo-img" src="logo_escuela_reinas_dorado.jpg" alt="Logo Escuela de Reinas cierre" />
+      </div>
+      <div class="hero-tag" style="bottom:11vw">LA ELEGANCIA SE ENTRENA.</div>
+      <div class="footer-small">ESCUELA DE REINAS · BRAND PRESENTATION</div>
+    </section>
+  </main>
+</body>
+</html>
